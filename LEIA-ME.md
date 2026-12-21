@@ -3,8 +3,8 @@
 ## Pastas
 | Pasta | O que tem |
 |---|---|
-| `pagina-html/` | A página nova em HTML + CSS + JS (para editar no VS Code) |
-| `elementor/` | O `.json` pronto para importar no Elementor |
+| `pagina-html/` | As páginas em HTML + CSS + JS (para editar no VS Code): `index.html` (página inicial) e `paleta-perfeita.html` (página de vendas do curso) |
+| `elementor/` | Um `.json` por página, pronto para importar no Elementor |
 | `ferramentas/gerar_elementor.py` | Gera o JSON de novo depois que você editar o HTML |
 
 ## Links (iguais aos do site)
@@ -14,6 +14,15 @@
 - As fotos da galeria vêm do próprio site (`jacbarcelosinteriores.com.br/wp-content/uploads/...`).
 - A foto do topo e a logo ficam em `pagina-html/img/` e são embutidas no JSON pelo gerador
   (não precisa subir no WordPress). Para trocar: substitua o arquivo com o mesmo nome e gere o JSON de novo.
+
+## Página de vendas – Paleta Perfeita
+- Arquivos: `pagina-html/paleta-perfeita.html` + `paleta-perfeita.css` (usa também `style.css` e `script.js`).
+- JSON: `elementor/Paleta Perfeita - Pagina de Vendas.json`.
+- No WordPress, crie uma página com o endereço (slug) **paleta-perfeita** → `https://jacbarcelosinteriores.com.br/paleta-perfeita`,
+  importe o JSON nela e use o layout **Elementor Canvas**.
+- Todos os botões de compra levam ao checkout da Kiwify: `https://pay.kiwify.com.br/tOJSdUs`.
+- Preço na página: de R$ 297,00 por R$ 47,00 (procure "297" e "47" no HTML para mudar).
+- A página inicial tem o link para o curso no menu, numa seção própria (antes da chamada final) e no rodapé.
 
 ## Editar no VS Code
 1. Abra a pasta no VS Code.

@@ -215,6 +215,46 @@
 .jb-step h3 { font-size: 30px; color: #fff; }
 .jb-step p { font-size: 15px; color: rgba(246, 241, 235, .68); margin: 0; }
 
+/* ---------- Curso Paleta Perfeita (destaque na página inicial) ---------- */
+.jb-page .jb-menu a.jb-menu__pp, .jb-page .jb-menu a.jb-menu__pp:visited {
+  color: var(--rose); padding: 6px 12px; margin: -6px 0; border-radius: 999px; background: rgba(175, 102, 109, .12);
+}
+.jb-page .jb-menu a.jb-menu__pp:hover { background: var(--rose); color: #fff; }
+.jb-course { padding-bottom: 0; }
+.jb-course__card {
+  display: grid; grid-template-columns: 1.3fr .7fr; gap: 60px; align-items: center;
+  background: linear-gradient(135deg, #fff 0%, #f8ecea 100%); border-radius: var(--raio-g);
+  padding: 60px; border: 1px solid rgba(175, 102, 109, .2); box-shadow: var(--sombra);
+}
+.jb-course__tag {
+  display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--rose); color: #fff;
+  font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 20px;
+}
+.jb-course .jb-title { margin-bottom: .1em; }
+.jb-course__sub { font: italic 500 26px/1.3 var(--serif); color: var(--grafite); margin-bottom: 18px !important; }
+.jb-course__text > p:not(.jb-course__sub) { color: var(--texto-suave); max-width: 600px; }
+.jb-course__list { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+.jb-course__list li { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(35, 31, 30, .1); font-size: 14px; font-weight: 600; color: var(--grafite); }
+.jb-course__buy { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.jb-course__price { display: flex; flex-direction: column; line-height: 1.2; }
+.jb-course__price s { font-size: 14px; color: var(--texto-suave); }
+.jb-course__price span { color: var(--grafite); }
+.jb-course__price strong { font: 600 40px/1 var(--serif); color: var(--rose-escuro); }
+.jb-page .jb-course__visual { position: relative; display: block; max-width: 340px; justify-self: center; width: 100%; }
+.jb-course__visual img { border-radius: 50%; width: 100%; aspect-ratio: 1; object-fit: cover; border: 8px solid #fff; box-shadow: var(--sombra); }
+.jb-course__chips {
+  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); display: flex; gap: 6px;
+  padding: 8px; border-radius: 999px; background: #fff; box-shadow: var(--sombra);
+}
+.jb-course__chips i { width: 26px; height: 26px; border-radius: 50%; display: block; }
+.jb-course__off {
+  position: absolute; right: 0; top: 10px; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--grafite); color: var(--rose-claro); font: 600 24px/1 var(--serif); transform: rotate(-10deg);
+}
+.jb-footer__links { margin-top: 28px; }
+.jb-page .jb-footer__links a { color: var(--rose-claro); font-weight: 600; }
+.jb-page .jb-footer__links a:hover { color: #fff; }
+
 /* ---------- Chamada final ---------- */
 .jb-cta { position: relative; border-radius: var(--raio-g); overflow: hidden; color: #fff; padding: 110px 60px; text-align: center; }
 .jb-cta__bg { position: absolute; inset: 0; }
@@ -276,6 +316,8 @@
   .jb-about__badge { right: 16px; }
   .jb-steps { grid-template-columns: repeat(2, 1fr); }
   .jb-faq-grid { grid-template-columns: 1fr; gap: 30px; }
+  .jb-course__card { grid-template-columns: 1fr; gap: 40px; padding: 44px; }
+  .jb-page .jb-course__visual { max-width: 260px; grid-row: 1; }
 }
 
 /* =========================================================
@@ -298,6 +340,9 @@
   .jb-hero__ctas .jb-btn { width: 100%; }
   .jb-hero__stats { width: 100%; }
   .jb-stat-glass { flex: 1; min-width: 0; padding: 16px; }
+  .jb-course__card { padding: 32px 22px; }
+  .jb-course__buy .jb-btn { width: 100%; }
+  .jb-course__sub { font-size: 22px; }
   .jb-stat-glass strong { font-size: 36px; }
   .jb-marquee { padding: 16px 0; }
   .jb-marquee span { font-size: 22px; }

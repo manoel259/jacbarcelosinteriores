@@ -91,7 +91,18 @@
     });
   }
 
-  // 6) Rolagem suave nos links internos (#sobre, #projetos...)
+  // 6) Barra fixa de compra (página Paleta Perfeita): aparece depois do topo
+  var sticky = page.querySelector('[data-sticky]');
+  if (sticky) {
+    var onStick = function () {
+      var fim = document.body.scrollHeight - window.innerHeight - 400;
+      sticky.classList.toggle('is-on', window.scrollY > 700 && window.scrollY < fim);
+    };
+    window.addEventListener('scroll', onStick, { passive: true });
+    onStick();
+  }
+
+  // 7) Rolagem suave nos links internos (#sobre, #projetos...)
   page.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       var alvo = document.querySelector(a.getAttribute('href'));

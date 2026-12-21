@@ -4,8 +4,8 @@ Gera o .json para importar no Elementor a partir da pasta pagina-html/.
 Como usar (no terminal do VS Code, dentro da pasta do repositório):
     python ferramentas/gerar_elementor.py
 
-Saída: elementor/Jacqueline Barcelos Interiores - NOVO DESIGN.json
-Sempre que editar index.html / style.css / script.js, rode de novo e importe o JSON novo.
+Gera um JSON para cada página da lista PAGINAS (abaixo), na pasta elementor/.
+Sempre que editar os .html / .css / script.js, rode de novo e importe o JSON novo.
 """
 import base64
 import json
@@ -17,7 +17,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 HTML_DIR = RAIZ / "pagina-html"
 SAIDA = RAIZ / "elementor"
-TITULO = "Jacqueline Barcelos Interiores - NOVO DESIGN"
+# (arquivo HTML, título do modelo no Elementor = nome do .json)
+PAGINAS = [
+    ("index.html", "Jacqueline Barcelos Interiores - NOVO DESIGN"),
+    ("paleta-perfeita.html", "Paleta Perfeita - Pagina de Vendas"),
+]
 
 
 def novo_id():
@@ -37,14 +41,16 @@ def embutir_imagens(texto):
     return re.sub(r'(src)="(img/[^"]+)"', troca, texto)
 
 
-def main():
-    html = (HTML_DIR / "index.html").read_text(encoding="utf-8")
-    css = (HTML_DIR / "style.css").read_text(encoding="utf-8")
+def gerar(arquivo_html, titulo):
+    html = (HTML_DIR / arquivo_html).read_text(encoding="utf-8")
+    # Todos os CSS locais que o HTML usa (<link rel="stylesheet" href="x.css">), na mesma ordem
+    folhas = re.findall(r'<link rel="stylesheet" href="(?!https?:)([^"]+\.css)"', html)
+    css = "\n".join((HTML_DIR / f).read_text(encoding="utf-8") for f in folhas)
     js = (HTML_DIR / "script.js").read_text(encoding="utf-8")
 
     m = re.search(r"<!-- JB-PAGE:START.*?-->(.*)<!-- JB-PAGE:END -->", html, re.S)
     if not m:
-        raise SystemExit("Não achei os marcadores JB-PAGE:START / JB-PAGE:END no index.html")
+        raise SystemExit(f"Não achei os marcadores JB-PAGE:START / JB-PAGE:END em {arquivo_html}")
     corpo = embutir_imagens(m.group(1).strip())
 
     # Fontes do <head> do index.html
@@ -79,13 +85,18 @@ def main():
         }],
         "page_settings": [],
         "version": "0.4",
-        "title": TITULO,
+        "title": titulo,
         "type": "page",
     }
     SAIDA.mkdir(exist_ok=True)
-    destino = SAIDA / f"{TITULO}.json"
+    destino = SAIDA / f"{titulo}.json"
     destino.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK  {destino.relative_to(RAIZ)}  ({destino.stat().st_size // 1024} KB)")
+
+
+def main():
+    for arquivo_html, titulo in PAGINAS:
+        gerar(arquivo_html, titulo)
 
 
 if __name__ == "__main__":
