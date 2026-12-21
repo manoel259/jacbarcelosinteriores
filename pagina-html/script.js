@@ -148,7 +148,18 @@
     }
   }
 
-  // 8) Rolagem suave nos links internos (#sobre, #projetos...)
+  // 8) Botão "Solicitar orçamento": fecha as opções ao clicar fora ou apertar Esc
+  var dds = page.querySelectorAll('.jb-dd');
+  if (dds.length) {
+    document.addEventListener('click', function (e) {
+      dds.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') dds.forEach(function (d) { d.open = false; });
+    });
+  }
+
+  // 9) Rolagem suave nos links internos (#sobre, #projetos...)
   page.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       var alvo = document.querySelector(a.getAttribute('href'));
