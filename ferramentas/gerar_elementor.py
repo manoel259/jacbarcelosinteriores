@@ -1,13 +1,15 @@
 """
 Gera o .json para importar no Elementor a partir da pasta pagina-html/.
 
-Como usar (no terminal do VS Code, dentro da pasta site-jacqueline-interiores):
+Como usar (no terminal do VS Code, dentro da pasta do repositório):
     python ferramentas/gerar_elementor.py
 
 Saída: elementor/Jacqueline Barcelos Interiores - NOVO DESIGN.json
 Sempre que editar index.html / style.css / script.js, rode de novo e importe o JSON novo.
 """
+import base64
 import json
+import mimetypes
 import re
 import secrets
 from pathlib import Path
@@ -22,6 +24,19 @@ def novo_id():
     return secrets.token_hex(4)[:7]
 
 
+def embutir_imagens(texto):
+    """Troca src="img/arquivo" por data URI, para o JSON funcionar sem subir as fotos ao WordPress.
+    Fotos que já estão no WordPress (https://...) ficam como estão."""
+    def troca(m):
+        arq = HTML_DIR / m.group(2)
+        if not arq.exists():
+            raise SystemExit(f"Imagem não encontrada: {arq}")
+        tipo = mimetypes.guess_type(arq.name)[0] or "image/png"
+        dados = base64.b64encode(arq.read_bytes()).decode("ascii")
+        return f'{m.group(1)}="data:{tipo};base64,{dados}"'
+    return re.sub(r'(src)="(img/[^"]+)"', troca, texto)
+
+
 def main():
     html = (HTML_DIR / "index.html").read_text(encoding="utf-8")
     css = (HTML_DIR / "style.css").read_text(encoding="utf-8")
@@ -30,7 +45,7 @@ def main():
     m = re.search(r"<!-- JB-PAGE:START.*?-->(.*)<!-- JB-PAGE:END -->", html, re.S)
     if not m:
         raise SystemExit("Não achei os marcadores JB-PAGE:START / JB-PAGE:END no index.html")
-    corpo = m.group(1).strip()
+    corpo = embutir_imagens(m.group(1).strip())
 
     # Fontes do <head> do index.html
     fontes = "".join(re.findall(r'<link[^>]+(?:fonts\.googleapis|fonts\.gstatic)[^>]*>', html))
