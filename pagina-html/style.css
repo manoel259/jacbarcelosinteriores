@@ -251,9 +251,31 @@
   position: absolute; right: 0; top: 10px; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center;
   background: var(--grafite); color: var(--rose-claro); font: 600 24px/1 var(--serif); transform: rotate(-10deg);
 }
-.jb-footer__links { margin-top: 28px; }
-.jb-page .jb-footer__links a { color: var(--rose-claro); font-weight: 600; }
+.jb-footer__links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 30px; }
+.jb-page .jb-footer__links a { color: var(--rose-claro); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.jb-footer__links svg { width: 18px; height: 18px; flex: none; }
 .jb-page .jb-footer__links a:hover { color: #fff; }
+
+/* ---------- Formulário de orçamento e Instagram ---------- */
+.jb-page .jb-hero__form, .jb-page .jb-hero__form:visited {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; color: rgba(255, 255, 255, .88);
+}
+.jb-page .jb-hero__form strong { color: #fff; border-bottom: 1px solid currentColor; font-weight: 600; }
+.jb-page .jb-hero__form:hover strong { color: var(--rose-claro); }
+.jb-hero__form svg { width: 18px; height: 18px; flex: none; }
+.jb-cta__btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.jb-page .jb-ig, .jb-page .jb-ig:visited {
+  display: flex; align-items: center; gap: 14px; margin-top: 26px; width: fit-content;
+  padding: 10px 20px 10px 10px; border-radius: 999px; background: #fff; border: 1px solid rgba(35, 31, 30, .1);
+  color: var(--texto-suave); transition: transform .2s ease, box-shadow .2s ease;
+}
+.jb-page .jb-ig:hover { transform: translateY(-2px); box-shadow: var(--sombra); color: var(--texto-suave); }
+.jb-ig svg {
+  width: 46px; height: 46px; padding: 11px; border-radius: 50%; color: #fff; flex: none;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.jb-ig span { display: flex; flex-direction: column; font-size: 13px; line-height: 1.3; }
+.jb-ig strong { font-size: 15px; color: var(--grafite); font-weight: 700; word-break: break-all; }
 
 /* ---------- Chamada final ---------- */
 .jb-cta { position: relative; border-radius: var(--raio-g); overflow: hidden; color: #fff; padding: 110px 60px; text-align: center; }
@@ -363,5 +385,7 @@
   .jb-lightbox { padding: 60px 10px; }
   .jb-lb-prev, .jb-lb-next { top: auto !important; bottom: 10px; transform: none !important; }
   .jb-footer__row { flex-direction: column; text-align: center; }
+  .jb-footer__links { flex-direction: column; align-items: center; text-align: center; }
+  .jb-cta__btns .jb-btn { width: 100%; }
   .jb-page .jb-wa { width: 54px; height: 54px; right: 16px; bottom: 16px; }
 }
