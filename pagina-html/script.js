@@ -102,7 +102,53 @@
     onStick();
   }
 
-  // 7) Rolagem suave nos links internos (#sobre, #projetos...)
+  // 7) Vídeo de vendas (YouTube) — começa sozinho ao abrir a página.
+  //    Tenta tocar COM som; se o navegador bloquear (Chrome/Safari bloqueiam áudio automático
+  //    na maioria das visitas), toca sem som e mostra o botão "Toque para ativar o som".
+  var vbox = page.querySelector('.pp-video[data-video]');
+  if (vbox) {
+    var vbtn = vbox.querySelector('.pp-video__sound');
+    var player = null;
+    var mostrarBotao = function () { if (vbtn) vbtn.hidden = false; };
+    var ativarSom = function () {
+      if (!player) return;
+      player.unMute(); player.setVolume(100); player.playVideo();
+      if (vbtn) vbtn.hidden = true;
+    };
+    if (vbtn) vbtn.addEventListener('click', ativarSom);
+
+    var criarPlayer = function () {
+      player = new YT.Player(vbox.querySelector('.pp-video__player'), {
+        videoId: vbox.getAttribute('data-video'),
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
+        events: {
+          onReady: function (e) {
+            e.target.unMute(); e.target.setVolume(100); e.target.playVideo();
+            // Se depois de 1,5 s não estiver tocando, o navegador bloqueou o som: toca mudo.
+            setTimeout(function () {
+              if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) {
+                e.target.mute(); e.target.playVideo(); mostrarBotao();
+              } else if (e.target.isMuted()) {
+                mostrarBotao();
+              }
+            }, 1500);
+          },
+          onAutoplayBlocked: function (e) { e.target.mute(); e.target.playVideo(); mostrarBotao(); }
+        }
+      });
+    };
+    if (window.YT && window.YT.Player) {
+      criarPlayer();
+    } else {
+      var anterior = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (anterior) anterior(); criarPlayer(); };
+      var tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
+  }
+
+  // 8) Rolagem suave nos links internos (#sobre, #projetos...)
   page.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       var alvo = document.querySelector(a.getAttribute('href'));
