@@ -1,0 +1,103 @@
+/* Jacqueline Barcelos Interiores — interações leves (sem bibliotecas) */
+(function () {
+  var page = document.querySelector('.jb-page');
+  if (!page) return;
+  page.classList.add('jb-js');
+  var hasIO = 'IntersectionObserver' in window;
+
+  // 1) Animação de entrada ao rolar
+  var reveals = page.querySelectorAll('.jb-reveal');
+  if (hasIO) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  // 2) Cabeçalho fica sólido depois do topo
+  var nav = page.querySelector('.jb-nav');
+  var onScroll = function () { if (nav) nav.classList.toggle('is-solid', window.scrollY > 80); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 3) Contadores animados (+4, +60)
+  page.querySelectorAll('[data-count]').forEach(function (el) {
+    var alvo = parseInt(el.getAttribute('data-count'), 10);
+    var animar = function () {
+      var ini = null;
+      var passo = function (t) {
+        if (!ini) ini = t;
+        var p = Math.min((t - ini) / 1400, 1);
+        el.textContent = '+' + Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    };
+    if (hasIO) {
+      var o = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { animar(); o.disconnect(); }
+      }, { threshold: .6 });
+      o.observe(el);
+    }
+  });
+
+  // 4) Galeria: "Ver mais projetos"
+  var more = page.querySelector('[data-more]');
+  if (more) {
+    more.addEventListener('click', function () {
+      page.querySelectorAll('.jb-gallery__item.is-hidden').forEach(function (b) { b.classList.remove('is-hidden'); });
+      more.style.display = 'none';
+    });
+  }
+
+  // 5) Visualizador em tela cheia
+  var lb = page.querySelector('.jb-lightbox');
+  var items = Array.prototype.slice.call(page.querySelectorAll('[data-full]'));
+  if (lb && items.length) {
+    var img = lb.querySelector('img');
+    var count = lb.querySelector('.jb-lb-count');
+    var atual = 0;
+    var mostrar = function (i) {
+      atual = (i + items.length) % items.length;
+      img.src = items[atual].getAttribute('data-full');
+      img.alt = items[atual].querySelector('img').alt;
+      count.textContent = (atual + 1) + ' / ' + items.length;
+    };
+    var abrir = function (i) { mostrar(i); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+    var fechar = function () { lb.classList.remove('is-open'); document.body.style.overflow = ''; img.removeAttribute('src'); };
+    items.forEach(function (b, i) { b.addEventListener('click', function () { abrir(i); }); });
+    lb.querySelector('.jb-lb-close').addEventListener('click', fechar);
+    lb.querySelector('.jb-lb-prev').addEventListener('click', function () { mostrar(atual - 1); });
+    lb.querySelector('.jb-lb-next').addEventListener('click', function () { mostrar(atual + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) fechar(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') fechar();
+      if (e.key === 'ArrowLeft') mostrar(atual - 1);
+      if (e.key === 'ArrowRight') mostrar(atual + 1);
+    });
+    // Arrastar para o lado no celular
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+
+  // 6) Rolagem suave nos links internos (#sobre, #projetos...)
+  page.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var alvo = document.querySelector(a.getAttribute('href'));
+      if (!alvo) return;
+      ev.preventDefault();
+      alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
