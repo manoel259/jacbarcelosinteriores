@@ -13,6 +13,23 @@
 </head>
 <body>
 <!-- JB-PAGE:START  (tudo daqui até JB-PAGE:END vai para o widget HTML do Elementor) -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1487245722856065');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1487245722856065&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <!--
   LINKS DESTA PÁGINA
   - Todos os botões de compra vão para o checkout da Kiwify: https://pay.kiwify.com.br/tOJSdUs
@@ -182,7 +199,7 @@
       <div class="jb-reveal">
         <div class="jb-kicker">Para quem é</div>
         <h2 class="jb-title">O Paleta Perfeita é <em>para você</em> se…</h2>
-        <a class="jb-btn pp-btn-buy" href="https://pay.kiwify.com.br/tOJSdUs">Quero começar agora por R$ 47</a>
+        <a class="jb-btn pp-btn-buy pp-for__btn--top" href="https://pay.kiwify.com.br/tOJSdUs">Quero começar agora por R$ 47</a>
       </div>
       <ul class="pp-checks jb-reveal">
         <li>Vai reformar, mudar de casa ou só quer renovar os ambientes, e quer acertar de primeira, sem gastar com algo de que vai se arrepender depois.</li>
@@ -191,6 +208,8 @@
         <li>Mora em apartamento pequeno e quer que os espaços pareçam maiores e mais leves.</li>
         <li>Está cansada de testar cores “no chute” e quer decidir com confiança.</li>
       </ul>
+      <!-- No celular/tablet o botão aparece aqui, depois dos tópicos -->
+      <a class="jb-btn pp-btn-buy pp-for__btn--bottom" href="https://pay.kiwify.com.br/tOJSdUs">Quero começar agora por R$ 47</a>
     </div>
   </section>
 

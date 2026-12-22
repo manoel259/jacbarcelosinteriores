@@ -153,6 +153,7 @@
 /* ---------- Para quem é ---------- */
 .pp-for { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
 .pp-for .jb-btn { margin-top: 18px; }
+.pp-for .pp-for__btn--bottom { display: none; }
 .pp-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .pp-checks li {
   position: relative; padding: 20px 22px 20px 64px; background: #fff; border-radius: 18px;
@@ -244,6 +245,9 @@
   .pp-learn__grid { grid-template-columns: repeat(2, 1fr); }
   .pp-bonus__grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
   .pp-for, .pp-teacher__grid { grid-template-columns: 1fr; gap: 50px; }
+  .pp-for { gap: 36px; }
+  .pp-for .pp-for__btn--top { display: none; }
+  .pp-for .pp-for__btn--bottom { display: inline-flex; margin-top: 0; justify-self: center; }
   .pp-offer__card { grid-template-columns: 1fr; padding: 44px; }
 }
 
