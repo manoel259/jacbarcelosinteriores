@@ -189,6 +189,16 @@
     tick();
   }
 
+  // 11) Meta Pixel: registra "InitiateCheckout" quando alguém clica num botão de compra (Kiwify).
+  //     Só funciona nas páginas que têm o código do pixel (hoje, a do Paleta Perfeita).
+  page.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', { value: 47, currency: 'BRL', content_name: 'Paleta Perfeita' });
+      }
+    });
+  });
+
   // 9) Rolagem suave nos links internos (#sobre, #projetos...)
   page.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
