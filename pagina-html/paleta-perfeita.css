@@ -59,6 +59,9 @@
 .pp-hero h1 { font-size: clamp(38px, 5vw, 66px); color: var(--grafite); margin-bottom: .35em; }
 .pp-hero h1 em { font-style: italic; color: var(--rose); }
 .pp-hero__lead { font-size: 19px; color: var(--texto-suave); max-width: 560px; }
+.pp-hero__lead { margin: 0 0 12px; max-width: 640px; }
+.pp-hero__lead strong { font: 500 clamp(24px, 2.6vw, 30px)/1.25 var(--serif); color: var(--grafite); }
+.pp-hero__lead--cta { font-weight: 700; color: var(--rose-escuro); margin-bottom: 0; }
 .pp-price-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 30px 0 22px; }
 .pp-price-inline__de { color: var(--texto-suave); font-size: 16px; }
 .pp-price-inline__por { color: var(--grafite); font-size: 18px; }
