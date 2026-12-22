@@ -159,6 +159,36 @@
     });
   }
 
+  // 10) Temporizador regressivo no topo (Paleta Perfeita).
+  //     Conta a partir da primeira visita na aba (não reinicia ao recarregar a página).
+  var tbox = page.querySelector('[data-timer]');
+  if (tbox) {
+    var clock = tbox.querySelector('[data-timer-clock]');
+    var ttxt = tbox.querySelector('[data-timer-txt]');
+    var duracao = (parseFloat(tbox.getAttribute('data-timer')) || 8) * 60000;
+    var chave = 'pp-timer-fim';
+    var fimT = null;
+    try { fimT = parseInt(sessionStorage.getItem(chave), 10); } catch (e) {}
+    if (!fimT || fimT < Date.now() - 3600000) {
+      fimT = Date.now() + duracao;
+      try { sessionStorage.setItem(chave, String(fimT)); } catch (e) {}
+    }
+    var dois = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var rest = Math.max(0, fimT - Date.now());
+      var seg = Math.ceil(rest / 1000);
+      clock.textContent = dois(Math.floor(seg / 60)) + ':' + dois(seg % 60);
+      tbox.classList.toggle('is-low', seg > 0 && seg <= 60);
+      if (seg <= 0) {
+        if (ttxt) ttxt.textContent = 'Últimos instantes: a oferta pode sair do ar a qualquer momento';
+        clock.style.display = 'none';
+        clearInterval(timerId);
+      }
+    };
+    var timerId = setInterval(tick, 250);
+    tick();
+  }
+
   // 9) Rolagem suave nos links internos (#sobre, #projetos...)
   page.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {

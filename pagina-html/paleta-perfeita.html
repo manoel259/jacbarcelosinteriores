@@ -20,6 +20,14 @@
 -->
 <div class="jb-page pp">
 
+  <!-- ===================== TEMPORIZADOR (8 min, regressivo) =====================
+       Para mudar o tempo, troque o número em data-timer (em minutos). -->
+  <div class="pp-timer" data-timer="8" role="timer" aria-live="off">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+    <span class="pp-timer__txt" data-timer-txt>Oferta especial<span class="pp-hide-sm"> de R$ 297 por R$ 47</span> termina em</span>
+    <strong class="pp-timer__clock" data-timer-clock>08:00</strong>
+  </div>
+
   <!-- ===================== CABEÇALHO ===================== -->
   <nav class="jb-nav" aria-label="Principal">
     <a class="jb-brand" href="https://jacbarcelosinteriores.com.br/">
@@ -28,9 +36,9 @@
     </a>
     <div class="jb-menu">
       <a href="#aprender">O que você aprende</a>
-      <a href="#professora">Quem ensina</a>
       <a href="#oferta">Oferta</a>
       <a href="#faq">Dúvidas</a>
+      <a href="#professora">Quem ensina</a>
     </div>
     <a class="jb-btn" href="https://pay.kiwify.com.br/tOJSdUs">Quero o curso<span class="pp-hide-sm">&nbsp;por R$ 47</span></a>
   </nav>
@@ -40,7 +48,6 @@
     <div class="jb-wrap pp-hero__vsl">
       <div class="pp-tag"><span class="pp-tag__dot"></span>Curso online · Paleta Perfeita</div>
       <h1>Pare de errar nas cores e tenha uma casa <em>harmoniosa</em> de verdade</h1>
-      <p class="pp-hero__lead">Assista ao vídeo e descubra o passo a passo para escolher as cores ideais para cada ambiente da sua casa.</p>
 
       <!-- VÍDEO (YouTube). Para trocar, mude o data-video com o código do vídeo (o que vem depois de watch?v=) -->
       <div class="pp-video" data-video="3HK2x3pQ4ig">
@@ -69,6 +76,36 @@
     </div>
   </header>
 
+  <!-- ===================== HISTÓRIA (texto logo abaixo do vídeo) ===================== -->
+  <section class="jb-section pp-story">
+    <div class="jb-wrap pp-story__wrap">
+      <h2 class="jb-title jb-reveal">Quantas vezes você já quis colocar cor na sua casa… <em>mas travou?</em></h2>
+      <p class="pp-story__quote jb-reveal">O medo de errar fala mais alto.</p>
+      <div class="pp-story__text jb-reveal">
+        <p>Você olha para a parede e pensa: <em>“E se ficar feio? E se eu me arrepender?”</em> O tempo passa e o ambiente continua igual: sem graça, sem vida, sem alma.</p>
+        <p>Você salva referências lindas no Pinterest, tenta copiar, compra um objeto aqui, uma almofada ali… mas, quando junta tudo, parece que <strong>nada conversa entre si</strong>.</p>
+      </div>
+      <p class="pp-story__quote jb-reveal">E é exatamente aí que mora a frustração.</p>
+      <div class="pp-story__text jb-reveal">
+        <p>Porque, no fundo, você não quer uma casa “decorada”. Você quer uma casa que <strong>te emocione</strong>. Quer abrir a porta e sentir que aquele espaço foi feito para você. Quer olhar as cores e lembrar da sua história, do que te inspira, do que te traz calma ou alegria.</p>
+        <p>Mas ninguém te ensinou a traduzir isso em combinações reais. Só colocaram um círculo cromático na sua frente e disseram: “é só seguir a regra”. O problema é que cor não é só teoria. <strong>Cor é emoção visual.</strong> E, quando a escolha erra, o ambiente desanda: o sofá que parecia neutro fica apagado, a parede bege vira tristeza, o tapete colorido vira bagunça.</p>
+        <p>Aí você começa a achar que “não tem olho para isso”.</p>
+      </div>
+      <p class="pp-story__quote jb-reveal">Mas o problema nunca foi o seu olhar. Foi a falta de método.</p>
+      <div class="pp-story__text jb-reveal">
+        <p>O <strong>Paleta Perfeita</strong> foi criado para resolver isso. Aqui, cor não é código técnico: é a linguagem da sua casa. Você aprende a escolher tons que conversam com a luz, o piso e os móveis que já tem, e que se conectam com o que você quer sentir. O resultado é visível e sentido.</p>
+      </div>
+      <p class="pp-story__quote jb-reveal">Cada aula é uma virada de chave.</p>
+      <div class="pp-story__text jb-reveal">
+        <p>Você olha de novo para os mesmos móveis e enxerga novas possibilidades. Entende o que estava te incomodando e como corrigir com gestos simples. E, de repente, o que parecia “sem vida” ganha brilho, harmonia e prazer.</p>
+      </div>
+      <p class="pp-story__quote pp-story__quote--end jb-reveal">Não é sobre decorar. <em>É sobre se reconectar.</em></p>
+      <div class="pp-story__text jb-reveal">
+        <p>Porque, no dia em que a sua casa começar a refletir quem você é, você vai perceber: não era só sobre cor. <strong>Era sobre voltar a amar o seu lar.</strong></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== DOR ===================== -->
   <section class="jb-section pp-pain">
     <div class="jb-wrap">
@@ -80,9 +117,9 @@
         <div class="pp-pain__card jb-reveal"><span>✕</span><p>Já pintou uma parede e, quando secou, a cor ficou <strong>totalmente diferente</strong> do que você imaginou.</p></div>
         <div class="pp-pain__card jb-reveal"><span>✕</span><p>Salva dezenas de referências no Pinterest, mas <strong>não sabe como levar</strong> aquilo para a sua casa.</p></div>
         <div class="pp-pain__card jb-reveal"><span>✕</span><p>Sente que os ambientes <strong>não conversam entre si</strong> e a casa parece desencontrada.</p></div>
-        <div class="pp-pain__card jb-reveal"><span>✕</span><p>Tem <strong>medo de gastar</strong> com tinta, móveis e tecidos e se arrepender depois.</p></div>
+        <div class="pp-pain__card jb-reveal"><span>✕</span><p>Tem <strong>medo de gastar</strong> com tinta, móveis e decoração e se arrepender depois.</p></div>
       </div>
-      <p class="pp-pain__turn jb-reveal">A boa notícia: <em>escolher cores tem método.</em> E você pode aprender.</p>
+      <p class="pp-pain__turn jb-reveal">A boa notícia: <em>escolher cores tem método.</em><br>E você pode aprender.</p>
     </div>
   </section>
 
@@ -102,8 +139,39 @@
         <div class="pp-learn__item jb-reveal"><span class="pp-learn__n">03</span><h3>Cores que conversam entre os ambientes</h3><p>Como dar unidade à casa inteira, da sala ao quarto, sem ficar tudo igual.</p></div>
         <div class="pp-learn__item jb-reveal"><span class="pp-learn__n">04</span><h3>Luz, piso e móveis que você já tem</h3><p>Como considerar o que já existe na sua casa para escolher cores que combinam de verdade.</p></div>
         <div class="pp-learn__item jb-reveal"><span class="pp-learn__n">05</span><h3>Os erros mais comuns (e como evitá-los)</h3><p>O que faz uma cor “dar errado” na parede e como não desperdiçar dinheiro com isso.</p></div>
-        <div class="pp-learn__item pp-learn__item--bonus jb-reveal"><span class="pp-learn__n">+</span><h3>Bônus exclusivos</h3><p>Materiais extras para colocar o aprendizado em prática na sua casa.</p></div>
+        <div class="pp-learn__item jb-reveal"><span class="pp-learn__n">06</span><h3>Círculo cromático sem complicação</h3><p>Como usar a roda de cores a seu favor e chegar a combinações que funcionam, sem decorar regras nem teoria difícil.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== BÔNUS ===================== -->
+  <section class="jb-section pp-bonus" id="bonus">
+    <div class="jb-wrap">
+      <div class="pp-center jb-reveal">
+        <div class="jb-kicker">🎁 Bônus exclusivos</div>
+        <h2 class="jb-title">E ainda leva <em>3 presentes</em> para colocar tudo em prática</h2>
+      </div>
+      <div class="pp-bonus__grid">
+        <div class="pp-bonus__card jb-reveal">
+          <span class="pp-bonus__tag">Bônus 01</span>
+          <h3>Apps de Bolso</h3>
+          <p>As ferramentas gratuitas que eu uso para criar paletas irresistíveis direto do celular.</p>
+          <div class="pp-bonus__price"><s>R$ 200</s><strong>Grátis</strong></div>
+        </div>
+        <div class="pp-bonus__card jb-reveal">
+          <span class="pp-bonus__tag">Bônus 02</span>
+          <h3>Minicurso Express: Cor é estratégia</h3>
+          <p>Como usar a cor para ampliar e iluminar ambientes pequenos.</p>
+          <div class="pp-bonus__price"><s>R$ 350</s><strong>Grátis</strong></div>
+        </div>
+        <div class="pp-bonus__card jb-reveal">
+          <span class="pp-bonus__tag">Bônus 03</span>
+          <h3>Planner Digital</h3>
+          <p>Monte sua paleta, organize por ambiente e execute com clareza, do primeiro tom ao último detalhe.</p>
+          <div class="pp-bonus__price"><s>R$ 97</s><strong>Grátis</strong></div>
+        </div>
+      </div>
+      <p class="pp-bonus__total jb-reveal">São <s>R$ 647</s> em bônus. Entrando no Paleta Perfeita agora, <strong>você recebe os três sem pagar nada a mais por eles.</strong></p>
     </div>
   </section>
 
@@ -116,32 +184,12 @@
         <a class="jb-btn pp-btn-buy" href="https://pay.kiwify.com.br/tOJSdUs">Quero começar agora por R$ 47</a>
       </div>
       <ul class="pp-checks jb-reveal">
-        <li>Vai reformar, mudar de casa ou apenas quer renovar os ambientes.</li>
+        <li>Vai reformar, mudar de casa ou só quer renovar os ambientes, e quer acertar de primeira, sem gastar com algo de que vai se arrepender depois.</li>
         <li>Quer uma casa bonita e acolhedora sem precisar contratar um projeto completo agora.</li>
         <li>Não tem formação em decoração e quer um caminho simples e seguro.</li>
         <li>Mora em apartamento pequeno e quer que os espaços pareçam maiores e mais leves.</li>
         <li>Está cansada de testar cores “no chute” e quer decidir com confiança.</li>
       </ul>
-    </div>
-  </section>
-
-  <!-- ===================== QUEM ENSINA ===================== -->
-  <section class="jb-section pp-teacher" id="professora">
-    <div class="jb-wrap pp-teacher__grid">
-      <div class="pp-teacher__photo jb-reveal">
-        <img src="img/jacqueline.jpg" alt="Jacqueline Barcelos, designer de interiores" width="440" height="440" loading="lazy">
-      </div>
-      <div class="jb-reveal">
-        <div class="jb-kicker">Quem vai te ensinar</div>
-        <h2 class="jb-title">Jacqueline <em>Barcelos</em></h2>
-        <p>Designer de interiores especialista em apartamentos pequenos e fundadora da <strong>Jacqueline Barcelos Interiores</strong>. Há mais de 4 anos ajuda famílias a transformarem seus apartamentos em <strong>lares magnéticos</strong>: ambientes que unem funcionalidade, aconchego e beleza.</p>
-        <p>No Paleta Perfeita, ela reúne o que usa nos projetos dos clientes para que você também possa escolher as cores da sua casa com clareza e segurança.</p>
-        <div class="jb-counters">
-          <div class="jb-counter"><strong data-count="4">+4</strong><span>anos de experiência</span></div>
-          <div class="jb-counter"><strong data-count="60">+60</strong><span>famílias atendidas</span></div>
-          <div class="jb-counter"><strong>100%</strong><span>online</span></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -153,9 +201,9 @@
           <div class="jb-kicker" style="color:var(--rose-claro)">Oferta especial</div>
           <h2 class="jb-title">Tudo o que você recebe</h2>
           <ul class="pp-checks pp-checks--light">
-            <li>Curso <strong>Paleta Perfeita</strong> completo em vídeo-aulas</li>
+            <li>Acesso imediato ao Curso <strong>Paleta Perfeita</strong> completo em vídeo-aulas</li>
             <li>Método passo a passo para escolher as cores de cada ambiente</li>
-            <li>Bônus exclusivos para aplicar na sua casa</li>
+            <li>3 bônus exclusivos: Apps de Bolso, Minicurso Express e Planner Digital</li>
             <li>Assista no celular, tablet ou computador, no seu ritmo</li>
             <li>Garantia incondicional de 7 dias</li>
           </ul>
@@ -221,8 +269,28 @@
     </div>
   </section>
 
+  <!-- ===================== QUEM ENSINA ===================== -->
+  <section class="jb-section pp-teacher" id="professora">
+    <div class="jb-wrap pp-teacher__grid">
+      <div class="pp-teacher__photo jb-reveal">
+        <img src="img/jacqueline.jpg" alt="Jacqueline Barcelos, designer de interiores" width="440" height="440" loading="lazy">
+      </div>
+      <div class="jb-reveal">
+        <div class="jb-kicker">Quem vai te ensinar</div>
+        <h2 class="jb-title">Jacqueline <em>Barcelos</em></h2>
+        <p>Designer de interiores especialista em apartamentos pequenos e fundadora da <strong>Jacqueline Barcelos Interiores</strong>. Há mais de 4 anos ajuda famílias a transformarem seus apartamentos em <strong>lares magnéticos</strong>: ambientes que unem funcionalidade, aconchego e beleza.</p>
+        <p>No Paleta Perfeita, ela reúne o que usa nos projetos dos clientes para que você também possa escolher as cores da sua casa com clareza e segurança.</p>
+        <div class="jb-counters">
+          <div class="jb-counter"><strong data-count="4">+4</strong><span>anos de experiência</span></div>
+          <div class="jb-counter"><strong data-count="60">+60</strong><span>famílias atendidas</span></div>
+          <div class="jb-counter"><strong>100%</strong><span>online</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== CHAMADA FINAL ===================== -->
-  <section class="jb-section" style="padding-top:0">
+  <section class="jb-section">
     <div class="jb-wrap">
       <div class="jb-cta jb-reveal">
         <div class="jb-kicker" style="color:var(--rose-claro)">Sua casa merece</div>
