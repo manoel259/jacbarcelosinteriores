@@ -35,7 +35,7 @@ def embutir_imagens(texto):
         arq = HTML_DIR / m.group(2)
         if not arq.exists():
             raise SystemExit(f"Imagem não encontrada: {arq}")
-        tipo = mimetypes.guess_type(arq.name)[0] or "image/png"
+        tipo = "image/webp" if arq.suffix.lower() == ".webp" else (mimetypes.guess_type(arq.name)[0] or "image/png")
         dados = base64.b64encode(arq.read_bytes()).decode("ascii")
         return f'{m.group(1)}="data:{tipo};base64,{dados}"'
     return re.sub(r'(src)="(img/[^"]+)"', troca, texto)

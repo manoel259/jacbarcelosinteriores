@@ -102,51 +102,52 @@
     onStick();
   }
 
-  // 7) Vídeo de vendas (YouTube) — começa sozinho ao abrir a página.
-  //    Tenta tocar COM som; se o navegador bloquear (Chrome/Safari bloqueiam áudio automático
-  //    na maioria das visitas), toca sem som e mostra o botão "Toque para ativar o som".
+  // 7) Vídeo de vendas (YouTube): a página mostra só a miniatura (leve).
+  //    O player do YouTube só é carregado quando a pessoa toca, e já começa com som.
   var vbox = page.querySelector('.pp-video[data-video]');
   if (vbox) {
-    var vbtn = vbox.querySelector('.pp-video__sound');
-    var player = null;
-    var mostrarBotao = function () { if (vbtn) vbtn.hidden = false; };
-    var ativarSom = function () {
-      if (!player) return;
-      player.unMute(); player.setVolume(100); player.playVideo();
-      if (vbtn) vbtn.hidden = true;
-    };
-    if (vbtn) vbtn.addEventListener('click', ativarSom);
-
-    var criarPlayer = function () {
-      player = new YT.Player(vbox.querySelector('.pp-video__player'), {
-        videoId: vbox.getAttribute('data-video'),
-        playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
-        events: {
-          onReady: function (e) {
-            e.target.unMute(); e.target.setVolume(100); e.target.playVideo();
-            // Se depois de 1,5 s não estiver tocando, o navegador bloqueou o som: toca mudo.
-            setTimeout(function () {
-              if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) {
-                e.target.mute(); e.target.playVideo(); mostrarBotao();
-              } else if (e.target.isMuted()) {
-                mostrarBotao();
-              }
-            }, 1500);
-          },
-          onAutoplayBlocked: function (e) { e.target.mute(); e.target.playVideo(); mostrarBotao(); }
-        }
+    var vplay = vbox.querySelector('.pp-video__play');
+    var aquecer = function () {
+      // Adianta a conexão com o YouTube quando o dedo/mouse chega no vídeo
+      if (aquecer.feito) return; aquecer.feito = true;
+      ['https://www.youtube.com', 'https://www.google.com'].forEach(function (u) {
+        var l = document.createElement('link'); l.rel = 'preconnect'; l.href = u; document.head.appendChild(l);
       });
     };
-    if (window.YT && window.YT.Player) {
-      criarPlayer();
-    } else {
-      var anterior = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = function () { if (anterior) anterior(); criarPlayer(); };
-      var tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(tag);
+    if (vplay) {
+      vplay.addEventListener('pointerenter', aquecer, { once: true });
+      vplay.addEventListener('touchstart', aquecer, { once: true, passive: true });
+      vplay.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + vbox.getAttribute('data-video') +
+          '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+        f.title = 'Vídeo do curso Paleta Perfeita';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        vplay.replaceWith(f);
+      });
     }
   }
+
+  // 12) Aviso de cookies (plugin do WordPress): quando ele está na tela, a barra de compra
+  //     sobe para não ficar por cima, e o fim da página ganha espaço para nada ficar escondido.
+  var ajustarCookies = function () {
+    var cb = document.querySelector('.cookieadmin_law_container');
+    var h = 0;
+    if (cb && getComputedStyle(cb).display !== 'none' && getComputedStyle(cb).visibility !== 'hidden') {
+      h = Math.round(cb.getBoundingClientRect().height);
+    }
+    if (sticky) sticky.style.bottom = h ? (h + 16) + 'px' : '';
+    document.body.style.paddingBottom = h ? h + 'px' : '';
+    return h;
+  };
+  var voltas = 0;
+  var cookieTimer = setInterval(function () {
+    voltas++;
+    var h = ajustarCookies();
+    if ((!h && voltas > 40) || voltas > 600) clearInterval(cookieTimer); // para de verificar quando o aviso some
+  }, 500);
+  document.addEventListener('click', function () { setTimeout(ajustarCookies, 50); });
 
   // 8) Botão "Solicitar orçamento": fecha as opções ao clicar fora ou apertar Esc
   var dds = page.querySelectorAll('.jb-dd');
