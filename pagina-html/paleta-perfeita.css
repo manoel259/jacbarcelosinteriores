@@ -42,12 +42,11 @@
 .jb-page.pp .jb-nav { top: 60px; }
 
 /* ---------- Topo ---------- */
-.pp-hero { position: relative; padding: 184px 0 90px; background:
+.pp-hero { position: relative; padding: 142px 0 80px; background:
   radial-gradient(1200px 600px at 85% 10%, rgba(231, 201, 196, .55), transparent 60%),
   linear-gradient(180deg, var(--areia) 0%, #fbf8f4 100%); overflow: hidden; }
 .pp-hero__vsl { text-align: center; }
 .pp-hero__vsl h1 { max-width: 900px; margin-left: auto; margin-right: auto; }
-.pp-hero__vsl .pp-hero__lead { margin-left: auto; margin-right: auto; }
 .pp-hero__vsl .pp-price-inline, .pp-hero__vsl .pp-hero__ctas, .pp-hero__vsl .pp-trust { justify-content: center; }
 .pp-tag {
   display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px;
@@ -56,13 +55,12 @@
   margin-bottom: 26px;
 }
 .pp-tag__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 4px rgba(175, 102, 109, .2); }
-.pp-hero h1 { font-size: clamp(38px, 5vw, 66px); color: var(--grafite); margin-bottom: .35em; }
+.pp-hero h1 { font-size: clamp(36px, 4vw, 54px); color: var(--grafite); margin-bottom: .32em; }
 .pp-hero h1 em { font-style: italic; color: var(--rose); }
-.pp-hero__lead { font-size: 19px; color: var(--texto-suave); max-width: 560px; }
-.pp-hero__lead { margin: 0 0 12px; max-width: 640px; }
-.pp-hero__lead strong { font: 500 clamp(24px, 2.6vw, 30px)/1.25 var(--serif); color: var(--grafite); }
-.pp-hero__lead--cta { font-weight: 700; color: var(--rose-escuro); margin-bottom: 0; }
-.pp-price-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 30px 0 22px; }
+/* Preço + botão acima do vídeo: no computador ficam lado a lado, no celular um embaixo do outro */
+.pp-hero__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 30px; }
+.pp-hero__buy .pp-trust { flex-basis: 100%; margin: 0; }
+.pp-price-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 0; }
 .pp-price-inline__de { color: var(--texto-suave); font-size: 16px; }
 .pp-price-inline__por { color: var(--grafite); font-size: 18px; }
 .pp-price-inline__por strong { font: 600 46px/1 var(--serif); color: var(--rose-escuro); margin-left: 4px; }
@@ -72,7 +70,11 @@
 .pp-trust svg { width: 18px; height: 18px; color: var(--ok); flex: none; }
 
 /* Vídeo de vendas */
-.pp-video { position: relative; max-width: 920px; margin: 34px auto 0; }
+.pp-video { position: relative; max-width: 920px; margin: 26px auto 0; }
+/* No computador o vídeo se ajusta à altura da tela, para aparecer inteiro logo ao abrir */
+@media (min-width: 768px) {
+  .pp-video { max-width: clamp(440px, calc((100vh - 430px) * 1.78), 920px); }
+}
 .pp-video__frame {
   position: relative; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; background: #000;
   box-shadow: 0 30px 70px rgba(35, 31, 30, .25), 0 0 0 6px #fff;
@@ -254,16 +256,26 @@
 /* ---------- Celular ---------- */
 @media (max-width: 767px) {
   .pp .pp-hide-sm { display: none; }
-  .pp-hero { padding: 152px 0 60px; }
+  .pp-hero { padding: 122px 0 50px; }
+  .pp-hero h1 { font-size: 31px; line-height: 1.12; margin-bottom: 14px; }
+  .pp-hero__buy { flex-direction: column; gap: 10px; }
+  .pp-hero__buy .pp-hero__ctas { width: 100%; }
+  .pp-price-inline { gap: 4px 8px; flex-wrap: nowrap; }
+  .pp-price-inline__de { font-size: 14px; white-space: nowrap; }
+  .pp-price-inline__por { font-size: 15px; white-space: nowrap; }
+  .pp-price-inline__por strong { font-size: 36px; }
+  .pp-hero .pp-off { font-size: 12px; padding: 6px 9px; }
+  .jb-page .pp-hero .pp-btn-buy { min-height: 54px; padding: 14px 16px; font-size: 15.5px; gap: 8px; white-space: nowrap; }
+  .pp-trust { gap: 6px 14px; font-size: 12.5px; }
+  .pp-trust svg { width: 15px; height: 15px; }
   .pp-timer { height: 40px; font-size: 13px; gap: 8px; }
   .pp-timer svg { display: none; }
   .pp-timer__clock { font-size: 16px; padding: 5px 8px; }
   .jb-page.pp .jb-nav { top: 50px; }
   .pp-story { padding-top: 10px; }
   .pp-story__text p { font-size: 17px; }
-  .pp-hero__lead { font-size: 17px; }
   .pp-hero__ctas .jb-btn, .pp-for .jb-btn, .pp .jb-cta .jb-btn { width: 100%; }
-  .pp-video { margin-top: 24px; margin-left: -8px; margin-right: -8px; }
+  .pp-video { margin-top: 16px; margin-left: -8px; margin-right: -8px; }
   .pp-video__frame { border-radius: 14px; box-shadow: 0 20px 40px rgba(35, 31, 30, .25), 0 0 0 4px #fff; }
   .jb-page .pp-video__sound { flex-direction: column; text-align: center; border-radius: 14px; gap: 10px; }
   .pp-video__sound svg { width: 52px; height: 52px; padding: 13px; }
